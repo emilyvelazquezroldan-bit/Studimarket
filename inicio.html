@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studimarket</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Studimarket</h1>
+    <p>Encuentra todo lo que necesitas para la escuela</p>
+</header>
+
+<nav>
+    <a href="inicio.html">Inicio</a>
+    <a href="productos.html">Productos</a>
+    <a href="catalogo.html">Buscar</a>
+    <a href="subir.html">Vender</a>
+    <a href="misproductos.html">Carrito</a>
+    <a href="perfil.html">Mi perfil</a>
+    <a href="sesion.html">Iniciar sesión</a>
+</nav>
+
+<main>
+
+    <h2>¡Bienvenido!</h2>
+
+    <p>Compra, vende o intercambia materiales escolares.</p>
+
+    <h2>Categorías</h2>
+
+    <p>
+        <a href="Libros.html">Libros</a> |
+        <a href="tecno.html">Tecnología</a> |
+        <a href="Pape.html">Papelería</a> |
+        <a href="acceso.html">Accesorios</a>
+    </p>
+
+    <h2>Productos destacados</h2>
+
+    <div id="productosInicio"></div>
+
+</main>
+
+<footer>
+    <p>Studimarket | Compra, vende e intercambia</p>
+</footer>
+
+<script src="funciones.js"></script>
+
+<script>
+
+async function mostrarResultadosEnInicio() {
+
+    let destacados = await obtenerProductos();
+
+    destacados = destacados.slice(0, 4);
+
+    let contenedor = document.getElementById("productosInicio");
+
+    contenedor.innerHTML = "";
+
+    destacados.forEach(function(producto) {
+
+        contenedor.innerHTML += `
+
+            <div class="producto">
+
+                <img
+                    src="${producto.imagen || 'imagenes/sin-imagen.jpg'}"
+                    alt="${producto.nombre}"
+                    onerror="this.onerror=null; this.src='imagenes/sin-imagen.jpg';"
+                >
+
+                <h3>${producto.nombre}</h3>
+
+                <p>${producto.descripcion || ""}</p>
+
+                <p>$${producto.precio} MXN</p>
+
+                <button onclick="agregarAlCarrito('${String(producto.nombre).replace(/'/g, "\\'")}', ${producto.precio})">
+                    Agregar al carrito
+                </button>
+
+            </div>
+
+        `;
+
+    });
+
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+    mostrarResultadosEnInicio();
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accesorios - Studimarket</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <h1>Studimarket</h1>
+</header>
+
+<nav>
+    <a href="inicio.html">Inicio</a>
+    <a href="productos.html">Productos</a>
+    <a href="catalogo.html">Buscar</a>
+    <a href="subir.html">Vender</a>
+    <a href="misproductos.html">Carrito</a>
+    <a href="perfil.html">Mi perfil</a>
+    <a href="sesion.html">Iniciar sesión</a>
+</nav>
+
+<main>
+    <h2>Accesorios</h2>
+    <p>Encuentra mochilas, lapiceras, loncheras y estuches.</p>
+    <div id="catalogo"></div>
+</main>
+
+<script src="funciones.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        mostrarProductos("accesorios");
+    });
+</script>
+
+</body>
+</html>

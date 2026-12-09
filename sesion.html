@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión - Studimarket</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Studimarket</h1>
+        <p>Bienvenido a nuestra comunidad</p>
+    </header>
+
+    <nav>
+        <a href="inicio.html">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="perfil.html">Mi perfil</a>
+    </nav>
+
+    <main>
+
+        <section class="sesion-contenedor">
+
+            <h2>Crear cuenta</h2>
+
+            <form onsubmit="registrarUsuario(event)">
+
+                <input type="text" id="nombreRegistro"
+                    placeholder="Nombre completo" required>
+
+                <input type="email" id="correoRegistro"
+                    placeholder="Correo electrónico" required>
+
+                <input type="password" id="contrasenaRegistro"
+                    placeholder="Contraseña" required>
+
+                <button type="submit">Registrarme</button>
+
+            </form>
+
+            <hr>
+
+            <h2>Iniciar sesión</h2>
+
+            <form onsubmit="iniciarSesion(event)">
+
+                <input type="email" id="correoLogin"
+                    placeholder="Correo electrónico" required>
+
+                <input type="password" id="contrasenaLogin"
+                    placeholder="Contraseña" required>
+
+                <button type="submit">Entrar</button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script src="funciones.js"></script>
+
+</body>
+</html>

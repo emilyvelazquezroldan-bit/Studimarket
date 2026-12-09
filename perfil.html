@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi perfil - Studimarket</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Studimarket</h1>
+        <p>Tu espacio para comprar y vender</p>
+    </header>
+
+    <nav>
+        <a href="inicio.html">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="subir.html">Vender</a>
+        <a href="misproductos.html">Carrito</a>
+        <a href="perfil.html">Mi perfil</a>
+    </nav>
+
+    <main>
+
+        <section class="perfil-contenedor">
+
+            <h2>Mi perfil</h2>
+
+            <div class="datos-perfil">
+
+                <h3>Información de mi cuenta</h3>
+
+                <p><strong>Nombre:</strong></p>
+                <p id="nombreUsuario">No has iniciado sesión</p>
+
+                <p><strong>Correo electrónico:</strong></p>
+                <p id="correoUsuario">No disponible</p>
+
+            </div>
+
+            <div class="opciones-perfil">
+
+                <a href="subir.html" class="boton-perfil">
+                    Publicar producto
+                </a>
+
+                <a href="mispublicaciones.html" class="boton-perfil">
+                    Mis publicaciones
+                </a>
+
+                <a href="misproductos.html" class="boton-perfil">
+                    Mi carrito
+                </a>
+
+                <button onclick="cerrarSesion()" class="boton-cerrar">
+                    Cerrar sesión
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="funciones.js"></script>
+
+    <script>
+        mostrarDatosPerfil();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Métodos de pago - Studimarket</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Studimarket</h1>
+    <p>Finaliza tu compra</p>
+</header>
+
+<nav>
+    <a href="inicio.html">Inicio</a>
+    <a href="productos.html">Productos</a>
+    <a href="catalogo.html">Buscar</a>
+    <a href="subir.html">Vender</a>
+    <a href="misproductos.html">Carrito</a>
+    <a href="perfil.html">Mi perfil</a>
+</nav>
+
+<main>
+
+    <h2>Resumen de tu compra</h2>
+
+    <div id="resumenCompra"></div>
+
+    <h2 id="totalCompra">Total: $0 MXN</h2>
+
+    <hr>
+
+    <h2>Selecciona tu método de pago</h2>
+
+    <div class="metodo-pago">
+
+        <label>
+            <input type="radio" name="pago" value="Efectivo">
+            Efectivo
+        </label>
+
+        <p>Paga en efectivo al recibir tu compra.</p>
+
+        <hr>
+
+        <label>
+            <input type="radio" name="pago" value="Transferencia bancaria">
+            Transferencia bancaria
+        </label>
+
+        <p>Realiza una transferencia bancaria.</p>
+
+        <hr>
+
+        <label>
+            <input type="radio" name="pago" value="Tarjeta">
+            Tarjeta de débito o crédito
+        </label>
+
+        <p>Pago con tarjeta mediante una plataforma de pago.</p>
+
+    </div>
+
+    <br>
+
+    <button onclick="confirmarMetodoPago()">
+        Confirmar método de pago
+    </button>
+
+    <p>
+        <a href="misproductos.html">Regresar al carrito</a>
+    </p>
+
+    <p id="mensajePago"></p>
+
+</main>
+
+<script src="funciones.js"></script>
+
+<script>
+
+function mostrarResumenPago() {
+
+    let carrito = obtenerCarrito();
+
+    let contenedor = document.getElementById("resumenCompra");
+
+    let totalElemento = document.getElementById("totalCompra");
+
+    contenedor.innerHTML = "";
+
+    let total = 0;
+
+    if (carrito.length === 0) {
+
+        contenedor.innerHTML = "<p>Tu carrito está vacío.</p>";
+
+        totalElemento.textContent = "Total: $0 MXN";
+
+        return;
+    }
+
+    carrito.forEach(function(producto) {
+
+        total += Number(producto.precio);
+
+        contenedor.innerHTML += `
+            <div class="producto">
+                <h3>${producto.nombre}</h3>
+                <p>$${producto.precio} MXN</p>
+            </div>
+        `;
+
+    });
+
+    totalElemento.textContent = "Total: $" + total + " MXN";
+
+}
+
+function confirmarMetodoPago() {
+
+    let carrito = obtenerCarrito();
+
+    let metodo = document.querySelector('input[name="pago"]:checked');
+
+    let mensaje = document.getElementById("mensajePago");
+
+    if (carrito.length === 0) {
+
+        mensaje.textContent = "No tienes productos en tu carrito.";
+
+        return;
+    }
+
+    if (!metodo) {
+
+        mensaje.textContent = "Selecciona un método de pago.";
+
+        return;
+    }
+
+    mensaje.textContent =
+        "Seleccionaste: Pago con " + metodo.value +
+        " gracias por tu compra.";
+
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+    mostrarResumenPago();
+});
+
+</script>
+
+</body>
+</html>

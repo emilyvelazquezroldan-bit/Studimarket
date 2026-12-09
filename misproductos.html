@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi carrito - Studimarket</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Studimarket</h1>
+</header>
+
+<nav>
+    <p>
+        <a href="inicio.html">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="subir.html">Vender</a>
+        <a href="misproductos.html">Carrito</a>
+        <a href="perfil.html">Mi perfil</a>
+        <a href="sesion.html">Iniciar sesión</a>
+    </p>
+</nav>
+
+<main>
+
+    <h2>Mi carrito de compras</h2>
+
+    <div id="productos">
+        Tu carrito está vacío.
+    </div>
+<h2 id="total">Total: $0 MXN</h2>
+
+<button onclick="continuarCompra()">
+    Continuar con la compra
+</button>
+
+<button onclick="vaciarCarrito()">
+    Vaciar carrito
+</button>
+
+<p>
+    <a href="inicio.html">Seguir comprando</a>
+</p>
+
+<script src="funciones.js"></script>
+
+</body>
+</html>

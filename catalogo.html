@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscar - Studimarket</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Studimarket</h1>
+</header>
+
+<nav>
+    <a href="inicio.html">Inicio</a>
+    <a href="productos.html">Productos</a>
+    <a href="subir.html">Vender</a>
+    <a href="misproductos.html">Carrito</a>
+    <a href="perfil.html">Mi perfil</a>
+</nav>
+
+<main>
+
+    <h2>Buscar productos</h2>
+
+    <input type="search" id="busqueda" placeholder="Nombre del producto">
+
+    <br><br>
+
+    <label>Categoría:</label>
+
+    <select id="categoria" onchange="buscarProductos()">
+        <option value="todos">Todas las categorías</option>
+        <option value="libros">Libros</option>
+        <option value="papeleria">Papelería</option>
+        <option value="tecnologia">Tecnología</option>
+        <option value="accesorios">Accesorios</option>
+    </select>
+
+    <br><br>
+
+    <label>Precio máximo:</label>
+
+    <input type="number" id="precio" placeholder="Ejemplo: 200">
+
+    <br><br>
+
+    <button onclick="buscarProductos()">Buscar</button>
+
+    <button onclick="limpiarFiltros()">Borrar</button>
+
+    <h2>Productos disponibles</h2>
+
+    <div id="catalogo"></div>
+
+    <p id="mensaje"></p>
+
+</main>
+
+<script src="funciones.js"></script>
+
+</body>
+</html>
