@@ -119,9 +119,12 @@ function obtenerRutaImagen(imagen) {
         return imagen;
     }
 
-    return imagen;
-}
+    if (imagen.startsWith("imagenes/")) {
+        return imagen;
+    }
 
+    return "imagenes/" + imagen;
+}
 async function mostrarProductos(categoria = "todos") {
 
     let productos = await obtenerProductos();
