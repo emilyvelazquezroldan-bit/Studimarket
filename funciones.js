@@ -1,28 +1,4 @@
 const API = "http://localhost:3000";
-
-let productosIniciales = [
-    { id: 1, nombre: "Libro escolar", precio: 180, categoria: "libros", descripcion: "Libro escolar.", imagen: "imagenes/libroesc.png" },
-    { id: 2, nombre: "Libro de Matemáticas", precio: 150, categoria: "libros", descripcion: "Libro de Matemáticas.", imagen: "imagenes/libromate.png" },
-    { id: 3, nombre: "Libro de Inglés", precio: 120, categoria: "libros", descripcion: "Libro de Inglés.", imagen: "imagenes/libro.png" },
-    { id: 4, nombre: "Libro de Ciencias", precio: 180, categoria: "libros", descripcion: "Libro de Ciencias.", imagen: "imagenes/ciencias.png" },
-    { id: 5, nombre: "Diccionario", precio: 100, categoria: "libros", descripcion: "Diccionario escolar.", imagen: "imagenes/diccionario.png" },
-
-    { id: 6, nombre: "Cuaderno profesional", precio: 45, categoria: "papeleria", descripcion: "Cuaderno profesional.", imagen: "imagenes/cuaderno.jpg" },
-    { id: 7, nombre: "Colores", precio: 60, categoria: "papeleria", descripcion: "Caja de colores.", imagen: "imagenes/colores.png" },
-    { id: 8, nombre: "Plumas", precio: 25, categoria: "papeleria", descripcion: "Plumas de colores.", imagen: "imagenes/plumas.png" },
-    { id: 9, nombre: "Marcadores", precio: 50, categoria: "papeleria", descripcion: "Marcadores de colores.", imagen: "imagenes/marcadores.png" },
-
-    { id: 10, nombre: "Calculadora", precio: 250, categoria: "tecnologia", descripcion: "Calculadora científica.", imagen: "imagenes/calculadora.png" },
-    { id: 11, nombre: "Audífonos", precio: 180, categoria: "tecnologia", descripcion: "Audífonos escolares.", imagen: "imagenes/audifonos.png" },
-    { id: 12, nombre: "Memoria USB", precio: 100, categoria: "tecnologia", descripcion: "Memoria USB.", imagen: "imagenes/usb.png" },
-    { id: 13, nombre: "Mouse inalámbrico", precio: 150, categoria: "tecnologia", descripcion: "Mouse inalámbrico.", imagen: "imagenes/mouse.png" },
-
-    { id: 14, nombre: "Mochila escolar", precio: 350, categoria: "accesorios", descripcion: "Mochila escolar.", imagen: "imagenes/mochila.png" },
-    { id: 15, nombre: "Lapicera", precio: 80, categoria: "accesorios", descripcion: "Lapicera escolar.", imagen: "imagenes/lapicera.png" },
-    { id: 16, nombre: "Lonchera", precio: 120, categoria: "accesorios", descripcion: "Lonchera escolar.", imagen: "imagenes/lonchera.png" },
-    { id: 17, nombre: "Estuche", precio: 65, categoria: "accesorios", descripcion: "Estuche escolar.", imagen: "imagenes/estuche.png" }
-];
-
 function obtenerToken() {
     return localStorage.getItem("tokenStudimarket");
 }
