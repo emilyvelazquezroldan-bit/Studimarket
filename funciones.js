@@ -1,4 +1,4 @@
-const API = "http://localhost:3000";
+const API = "https://studimarket.onrender.com";
 function obtenerToken() {
     return localStorage.getItem("tokenStudimarket");
 }
