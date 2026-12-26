@@ -1,14 +1,14 @@
 const mysql = require("mysql2");
 
 const conexion = mysql.createConnection({
-    host: "mysql-1c3564c0-emilyvelazquezroldan-c3f3.d.aivencloud.com",
-    port: 25976,
-    user: "avnadmin",
-    password: "AVNS_0KjA5-xoQ6iGX3ngsXE",
-    database: "defaultdb",
+    host: process.env.DB_HOST,
+    port: Number(process.env.DB_PORT),
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
 
     ssl: {
-         ca: fs.readFileSync("./ca.pem"),
+        ca: process.env.DB_CA_CERT,
         rejectUnauthorized: true
     }
 });
